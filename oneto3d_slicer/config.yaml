@@ -1,0 +1,32 @@
+name: Oneto3D Slicer (backup)
+version: "1.20261228.828"
+slug: oneto3d_slicer
+description: Backup slicer for app.oneto3d.com. Takes over when the Ubuntu slicer is slow or down.
+url: https://app.oneto3d.com
+arch:
+  - amd64
+startup: application
+boot: auto
+init: true
+timeout: 60
+# Only for the watchdog; the website comes in through the Cloudflare tunnel.
+ports:
+  8000/tcp: null
+ports_description:
+  8000/tcp: API (leave empty; the tunnel does not need it)
+watchdog: http://[HOST]:[PORT:8000]/health
+# Everything in /data can be rebuilt from the options.
+backup_exclude:
+  - "*"
+options:
+  api_key: ""
+  callback_secret: ""
+  tunnel_token: ""
+  website_host: app.oneto3d.com
+  max_job_memory_mb: 6144
+schema:
+  api_key: password
+  callback_secret: password
+  tunnel_token: password?
+  website_host: str
+  max_job_memory_mb: int(1024,12288)

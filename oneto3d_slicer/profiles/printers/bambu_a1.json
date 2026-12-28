@@ -1,0 +1,5 @@
+{
+  "type": "printer",
+  "name": "bambu_a1",
+  "note": "Catalog seed for Phase 1. Replace with an OrcaSlicer-exported printer preset before production slicing."
+}

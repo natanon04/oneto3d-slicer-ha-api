@@ -1,0 +1,5 @@
+{
+  "type": "filament",
+  "name": "pla",
+  "note": "Catalog seed for Phase 1. Replace with an OrcaSlicer-exported filament preset before production slicing."
+}
